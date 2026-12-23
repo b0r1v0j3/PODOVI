@@ -50,6 +50,24 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
   },
+  // PDF-ovi koji se otvaraju samo preko direktnog linka; ne linkovati ih sa sajta (AGENTS.md, 23.12.2026)
+  async rewrites() {
+    return [
+      {
+        source: '/tehnicki-listovi/:fajl',
+        destination:
+          'https://nnjmrfwepylrheykalik.supabase.co/storage/v1/object/public/product-documents/tehnicki-listovi/:fajl',
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: '/tehnicki-listovi/:fajl',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
