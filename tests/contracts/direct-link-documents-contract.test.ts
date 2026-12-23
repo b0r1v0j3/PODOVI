@@ -5,13 +5,13 @@ import { describe, expect, it } from 'vitest';
 
 // Linkovi ka ovim PDF-ovima se daju van sajta: ruta mora da ostane, a sajt i pretraživači ne smeju da ih prikažu.
 describe('Direct-link documents contract', () => {
-  const source = '/tehnicki-listovi/:fajl';
+  const source = '/:ime.pdf';
 
   it('serves the documents from storage with noindex', async () => {
     expect(await nextConfig.rewrites!()).toContainEqual({
       source,
       destination:
-        'https://nnjmrfwepylrheykalik.supabase.co/storage/v1/object/public/product-documents/tehnicki-listovi/:fajl',
+        'https://nnjmrfwepylrheykalik.supabase.co/storage/v1/object/public/product-documents/tehnicki-listovi/:ime.pdf',
     });
     expect(await nextConfig.headers!()).toContainEqual({
       source,

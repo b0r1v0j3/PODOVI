@@ -147,7 +147,7 @@ JSON fajl → resolve-product.ts → Product objekat → page.tsx → UI kompone
 ### ✅ Završeno
 
 **Dokumenti koji se otvaraju samo preko direktnog linka (23.12.2026, odluka vlasnika)**
-- `/tehnicki-listovi/<fajl>.pdf` je rewrite u `next.config.mjs` na skladište `product-documents/tehnicki-listovi/`, uz `X-Robots-Tag: noindex, nofollow`. PDF-ovi nisu u repou (repo je javan), a skladište nema pravilo koje dozvoljava javno listanje.
+- `/<ime>.pdf`, odmah iza domena (bez foldera u adresi, zahtev vlasnika), je rewrite u `next.config.mjs` na skladište `product-documents/tehnicki-listovi/`, uz `X-Robots-Tag: noindex, nofollow`. PDF-ovi nisu u repou (repo je javan), a skladište nema pravilo koje dozvoljava javno listanje.
 - Ne linkovati ih nigde na sajtu, ne dodavati u sitemap, robots ni indekse dokumenata, i ne pisati imena fajlova u repo. Rutu i fajlove ne brisati i ne preimenovati: linkovi se daju van sajta i moraju trajno da rade.
 - Nov ili ispravljen fajl ide bez deploy-a: `uploadToBucket(getSupabase(), 'product-documents', 'tehnicki-listovi/<fajl>.pdf', buffer)` iz `tools/lib/ingest-core.js`.
 - Čuvar: `tests/contracts/direct-link-documents-contract.test.ts`. Verifikovano: `npm run test:contract` (497/497; `retired-bloq-contract` pod opterećenjem pređe svojih 60 s, sam prolazi za 54 s) i `npm run build`.

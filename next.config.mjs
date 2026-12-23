@@ -54,16 +54,16 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: '/tehnicki-listovi/:fajl',
+        source: '/:ime.pdf',
         destination:
-          'https://nnjmrfwepylrheykalik.supabase.co/storage/v1/object/public/product-documents/tehnicki-listovi/:fajl',
+          'https://nnjmrfwepylrheykalik.supabase.co/storage/v1/object/public/product-documents/tehnicki-listovi/:ime.pdf',
       },
     ];
   },
   async headers() {
     return [
       {
-        source: '/tehnicki-listovi/:fajl',
+        source: '/:ime.pdf',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ];
